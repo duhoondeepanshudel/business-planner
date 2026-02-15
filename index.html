@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurukshetra End-to-End Business Plan Builder</title>
+  <style>
+    :root {
+      --bg: #f3f7fc;
+      --card: #ffffff;
+      --primary: #1a4f8b;
+      --secondary: #1f8f68;
+      --text: #1e293b;
+      --muted: #566174;
+      --border: #d8e1ee;
+      --danger: #b42318;
+      --warning: #b54708;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(1180px, 94%);
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    .hero {
+      background: linear-gradient(130deg, #1a4f8b, #246db9);
+      color: #fff;
+      padding: 26px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(26, 79, 139, 0.22);
+    }
+
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.35rem, 2.6vw, 2rem); }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .layout {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      color: #10365f;
+      font-size: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #c6d4e7;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+    }
+
+    button.alt { background: var(--secondary); }
+
+    button.ghost {
+      background: #eef3fa;
+      color: #274364;
+      border: 1px solid #cfdaea;
+    }
+
+    ul {
+      margin: 6px 0;
+      padding-left: 18px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-right: 5px;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .ok { background: #e8f7ef; color: #106b45; border: 1px solid #bde6d2; }
+    .warn { background: #fff4e8; color: var(--warning); border: 1px solid #f7d8b6; }
+    .risk { background: #feeceb; color: var(--danger); border: 1px solid #f7c0bd; }
+
+    .result {
+      font-size: 0.92rem;
+      color: #1f3857;
+      background: #f2f8ff;
+      border: 1px solid #cfe2fd;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .result strong { color: #0f2d4f; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #ecf3ff;
+      color: #163d73;
+    }
+
+    .plan-output {
+      background: #f9fcff;
+      border: 1px dashed #aac8ef;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+    }
+
+    .small { color: var(--muted); font-size: 0.82rem; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">End-to-End Plan Builder • Kurukshetra, Haryana</span>
+      <h1>Create a Complete Business Plan (Investment → Operations → 3-Year Growth → Paperwork)</h1>
+      <p>
+        Use this page to generate a practical business plan based on Kurukshetra demographics, local demand,
+        and profitable business formats. Fill inputs, calculate projections, and export your plan for investors,
+        partners, or your CA.
+      </p>
+    </section>
+
+    <section class="layout">
+      <div>
+        <article class="card">
+          <h2>1) Business Profile & Local Market Fit</h2>
+          <div class="grid-2">
+            <div>
+              <label for="businessName">Business name</label>
+              <input id="businessName" type="text" value="Kurukshetra Smart Essentials" />
+            </div>
+            <div>
+              <label for="businessType">Business model</label>
+              <select id="businessType">
+                <option>Hybrid Grocery + Delivery</option>
+                <option>Cloud Kitchen / Tiffin</option>
+                <option>Agri Aggregation + Sorting</option>
+                <option>Two-Wheeler Service Hub</option>
+                <option>Diagnostic Collection + Pharmacy Tie-up</option>
+              </select>
+            </div>
+            <div>
+              <label for="targetArea">Primary target area</label>
+              <input id="targetArea" type="text" value="Thanesar, University belt, nearby villages" />
+            </div>
+            <div>
+              <label for="customerSegment">Top customer segment</label>
+              <input id="customerSegment" type="text" value="Families, students, working professionals" />
+            </div>
+          </div>
+          <div class="result" id="marketInsights"></div>
+        </article>
+
+        <article class="card" style="margin-top: 12px;">
+          <h2>2) Investment & Monthly Economics</h2>
+          <div class="grid-2">
+            <div>
+              <label for="setupCost">Setup cost (₹)</label>
+              <input id="setupCost" type="number" value="320000" min="0" />
+            </div>
+            <div>
+              <label for="inventoryCost">Initial inventory (₹)</label>
+              <input id="inventoryCost" type="number" value="500000" min="0" />
+            </div>
+            <div>
+              <label for="workingCapital">Working capital reserve (₹)</label>
+              <input id="workingCapital" type="number" value="250000" min="0" />
+            </div>
+            <div>
+              <label for="monthlyRevenue">Expected monthly revenue (₹)</label>
+              <input id="monthlyRevenue" type="number" value="650000" min="0" />
+            </div>
+            <div>
+              <label for="grossMargin">Gross margin (%)</label>
+              <input id="grossMargin" type="number" value="20" min="1" max="100" />
+            </div>
+            <div>
+              <label for="monthlyFixed">Monthly fixed costs (₹)</label>
+              <input id="monthlyFixed" type="number" value="85000" min="0" />
+            </div>
+          </div>
+          <div class="actions">
+            <button id="calcBtn">Calculate Profitability</button>
+          </div>
+          <div class="result" id="financeResult"></div>
+        </article>
+
+        <article class="card" style="margin-top: 12px;">
+          <h2>3) Operations, Remote Management & Risk Controls</h2>
+          <div class="grid-2">
+            <div>
+              <label for="staffCount">Total staff count</label>
+              <input id="staffCount" type="number" value="5" min="1" />
+            </div>
+            <div>
+              <label for="ownerPresence">Owner on-site days/month</label>
+              <input id="ownerPresence" type="number" value="8" min="0" />
+            </div>
+            <div>
+              <label for="digitalLevel">Digital process level</label>
+              <select id="digitalLevel">
+                <option>Basic (manual + WhatsApp)</option>
+                <option selected>Standard (POS + CCTV + Sheets)</option>
+                <option>Advanced (POS + ERP + BI dashboard)</option>
+              </select>
+            </div>
+            <div>
+              <label for="creditSales">Credit sales share (%)</label>
+              <input id="creditSales" type="number" value="12" min="0" max="100" />
+            </div>
+          </div>
+          <div class="result" id="opsResult"></div>
+        </article>
+
+        <article class="card" style="margin-top: 12px;">
+          <h2>4) 3-Year Growth Roadmap</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Primary Focus</th>
+                <th>Execution Milestones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Year 1</strong></td>
+                <td>Stabilize unit economics</td>
+                <td>Consistent daily accounting, 1000+ active repeat customers, stock loss &lt; 3%.</td>
+              </tr>
+              <tr>
+                <td><strong>Year 2</strong></td>
+                <td>Systemize and scale channels</td>
+                <td>B2B tie-ups (hostels/canteens), subscription plans, SOP-based staffing model.</td>
+              </tr>
+              <tr>
+                <td><strong>Year 3</strong></td>
+                <td>Expand and build brand value</td>
+                <td>Second outlet or dark store, private label SKU launch, stronger EBITDA and valuation story.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <aside>
+        <article class="card">
+          <h2>Paperwork Checklist (India + Haryana)</h2>
+          <ul>
+            <li>Business structure: Proprietorship / LLP / Pvt Ltd</li>
+            <li>PAN, business current account, accounting setup</li>
+            <li>GST registration + monthly/quarterly return planning</li>
+            <li>Shop & Establishment registration (Haryana)</li>
+            <li>FSSAI registration/license (if food handled/sold)</li>
+            <li>Trade license & local municipal permissions</li>
+            <li>Udyam (MSME), insurance, employee compliance</li>
+          </ul>
+          <p class="small">Validate final applicability with CA/CS based on turnover and exact activity.</p>
+        </article>
+
+        <article class="card" style="margin-top: 12px;">
+          <h2>Plan Health Score</h2>
+          <div id="healthBadges">
+            <span class="pill ok">Margin Fit</span>
+            <span class="pill warn">Working Capital</span>
+            <span class="pill risk">Credit Risk</span>
+          </div>
+          <div class="result" id="healthSummary"></div>
+        </article>
+
+        <article class="card" style="margin-top: 12px;">
+          <h2>5) Generate End-to-End Plan Draft</h2>
+          <label for="founderGoal">Founder goal (12 months)</label>
+          <textarea id="founderGoal">Reach monthly net profit of ₹70,000+, build repeat customer base, and prepare for second revenue channel.</textarea>
+
+          <label for="competitiveEdge" style="margin-top: 8px;">Competitive edge</label>
+          <textarea id="competitiveEdge">Reliable same-day delivery, local procurement, transparent pricing, and digital tracking of operations.</textarea>
+
+          <div class="actions">
+            <button class="alt" id="generateBtn">Generate Plan</button>
+            <button class="ghost" id="printBtn" type="button">Print / Save as PDF</button>
+          </div>
+          <div id="planOutput" class="plan-output">Your generated plan will appear here.</div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const currency = (n) => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(n));
+
+    function value(id) {
+      const el = document.getElementById(id);
+      return Number(el.value) || 0;
+    }
+
+    function marketCopy() {
+      const model = document.getElementById('businessType').value;
+      const area = document.getElementById('targetArea').value;
+      const segment = document.getElementById('customerSegment').value;
+      document.getElementById('marketInsights').innerHTML =
+        `<strong>Market fit for ${model}:</strong> Target ${segment} in ${area}. Kurukshetra supports recurring-demand businesses through urban + semi-rural mix, student flow, and agriculture-linked commerce. Focus on repeat transactions, local trust, and digital convenience.`;
+    }
+
+    function calculate() {
+      const setup = value('setupCost');
+      const inventory = value('inventoryCost');
+      const wc = value('workingCapital');
+      const rev = value('monthlyRevenue');
+      const gm = value('grossMargin') / 100;
+      const fixed = value('monthlyFixed');
+
+      const totalInvestment = setup + inventory + wc;
+      const grossProfit = rev * gm;
+      const netProfit = grossProfit - fixed;
+      const netMargin = rev > 0 ? (netProfit / rev) * 100 : 0;
+      const breakevenMonths = netProfit > 0 ? totalInvestment / netProfit : Infinity;
+
+      document.getElementById('financeResult').innerHTML = `
+        <strong>Total Initial Investment:</strong> ₹${currency(totalInvestment)}<br>
+        <strong>Monthly Gross Profit:</strong> ₹${currency(grossProfit)}<br>
+        <strong>Estimated Monthly Net Profit:</strong> ₹${currency(netProfit)} (${netMargin.toFixed(1)}%)<br>
+        <strong>Projected Break-even:</strong> ${Number.isFinite(breakevenMonths) ? breakevenMonths.toFixed(1) + ' months' : 'Not achievable with current assumptions'}
+      `;
+
+      const staff = value('staffCount');
+      const ownerDays = value('ownerPresence');
+      const digitalLevel = document.getElementById('digitalLevel').value;
+      const credit = value('creditSales');
+
+      const remoteScore = (digitalLevel.includes('Advanced') ? 90 : digitalLevel.includes('Standard') ? 72 : 52) - Math.max(0, credit - 15) - Math.max(0, 10 - ownerDays);
+      let remoteStatus = 'Strong';
+      if (remoteScore < 60) remoteStatus = 'Needs Improvement';
+      if (remoteScore < 45) remoteStatus = 'High Risk';
+
+      document.getElementById('opsResult').innerHTML = `
+        <strong>Team plan:</strong> ${staff} people with role split across operations, billing, and delivery.<br>
+        <strong>Remote management readiness:</strong> ${remoteStatus} (score: ${Math.max(0, Math.round(remoteScore))}/100).<br>
+        <strong>Suggested controls:</strong> daily cash/UPI reconciliation, auto stock reorder points, and weekly vendor aging review.
+      `;
+
+      const badges = [];
+      badges.push(netMargin >= 8 ? '<span class="pill ok">Margin Fit</span>' : '<span class="pill warn">Low Margin</span>');
+      badges.push(wc >= fixed * 2 ? '<span class="pill ok">Working Capital</span>' : '<span class="pill warn">Tight Working Capital</span>');
+      badges.push(credit <= 12 ? '<span class="pill ok">Credit Risk Controlled</span>' : '<span class="pill risk">Credit Risk High</span>');
+      badges.push(Number.isFinite(breakevenMonths) && breakevenMonths <= 20 ? '<span class="pill ok">Break-even Realistic</span>' : '<span class="pill warn">Break-even Delayed</span>');
+
+      document.getElementById('healthBadges').innerHTML = badges.join('');
+      document.getElementById('healthSummary').innerHTML = `
+        Plan quality depends on real execution discipline. Maintain monthly KPI review: revenue/employee,
+        gross margin by SKU, stock loss %, and receivable days. Keep documentation audit-ready from day 1.
+      `;
+    }
+
+    function generatePlan() {
+      const name = document.getElementById('businessName').value;
+      const model = document.getElementById('businessType').value;
+      const area = document.getElementById('targetArea').value;
+      const segment = document.getElementById('customerSegment').value;
+      const goal = document.getElementById('founderGoal').value;
+      const edge = document.getElementById('competitiveEdge').value;
+
+      const setup = value('setupCost');
+      const inventory = value('inventoryCost');
+      const wc = value('workingCapital');
+      const rev = value('monthlyRevenue');
+      const gm = value('grossMargin');
+      const fixed = value('monthlyFixed');
+      const total = setup + inventory + wc;
+
+      const plan = `Business Plan: ${name}\n
+1) Opportunity in Kurukshetra\n- Model: ${model}\n- Target area: ${area}\n- Priority segment: ${segment}\n- Demand rationale: blend of households, students, visitors, and semi-rural demand supports repeat consumption and service-led businesses.\n
+2) Financial Blueprint\n- Initial setup: ₹${currency(setup)}\n- Initial inventory/assets: ₹${currency(inventory)}\n- Working capital reserve: ₹${currency(wc)}\n- Total investment required: ₹${currency(total)}\n- Expected monthly revenue: ₹${currency(rev)}\n- Gross margin assumption: ${gm}%\n- Monthly fixed cost estimate: ₹${currency(fixed)}\n
+3) Management & Remote Control\n- Implement POS + CCTV + digital daily reports from start.\n- Monitor sales mix, shrinkage, cash/UPI reconciliation, and supplier dues weekly.\n- Owner review cadence: daily dashboard review + weekly physical audit.\n
+4) 3-Year Roadmap\n- Year 1: stabilize operations, improve repeat retention, close leakages.\n- Year 2: add B2B and subscriptions, build SOP-driven team structure.\n- Year 3: expand footprint and launch private-label/high-margin products.\n
+5) Documentation & Compliance\n- Set up GST, Shop & Establishment, FSSAI (if applicable), trade license, Udyam, and accounting process.\n- Maintain monthly P&L, return calendar, payroll records, and insurance documents.\n
+6) Founder Goal\n${goal}\n
+7) Competitive Edge\n${edge}\n`;
+
+      document.getElementById('planOutput').textContent = plan;
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', calculate);
+    document.getElementById('generateBtn').addEventListener('click', generatePlan);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    ['businessType', 'targetArea', 'customerSegment'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', marketCopy);
+      document.getElementById(id).addEventListener('change', marketCopy);
+    });
+
+    marketCopy();
+    calculate();
+    generatePlan();
+  </script>
+</body>
+</html>
